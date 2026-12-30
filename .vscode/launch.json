@@ -1,0 +1,49 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Run All Experiments (Test 1 + 2 + 3)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/run_experiments.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "Test 1: Correctness (4 Scenarios)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/run_experiments.py",
+            "args": ["--test", "1"],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "Receiver (TCP Server :9000)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/receiver.py",
+            "args": ["--port", "9000", "--tp", "0.010"],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "Sender (TCP Client :9000)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/sender.py",
+            "args": ["--port", "9000", "--packets", "20", "--p-loss", "0.1", "--rto", "0.050"],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
+        }
+    ],
+    "compounds": [
+        {
+            "name": "Demo: Receiver + Sender (2 Terminals)",
+            "configurations": [
+                "Receiver (TCP Server :9000)",
+                "Sender (TCP Client :9000)"
+            ]
+        }
+    ]
+}

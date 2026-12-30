@@ -1,0 +1,69 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Run All Experiments",
+            "type": "shell",
+            "command": "python",
+            "args": ["run_experiments.py"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Run Test 1 (Correctness)",
+            "type": "shell",
+            "command": "python",
+            "args": ["run_experiments.py", "--test", "1"],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Run Test 2 (Pe Sweep)",
+            "type": "shell",
+            "command": "python",
+            "args": ["run_experiments.py", "--test", "2"],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Run Test 3 (RTO Tradeoff)",
+            "type": "shell",
+            "command": "python",
+            "args": ["run_experiments.py", "--test", "3"],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Start Receiver (:9000)",
+            "type": "shell",
+            "command": "python",
+            "args": ["receiver.py", "--port", "9000"],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "Start Sender (:9000)",
+            "type": "shell",
+            "command": "python",
+            "args": ["sender.py", "--port", "9000", "--packets", "20", "--p-loss", "0.1", "--rto", "0.050"],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        }
+    ]
+}
